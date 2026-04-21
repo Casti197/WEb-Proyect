@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papel y Luna POS - MVP 2</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="bg-brand-dark text-white py-4 px-4 shadow-xl sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-brand-primary rounded-full flex items-center justify-center border-2 border-white/10">
+                    <i data-lucide="shopping-bag" class="text-brand-dark w-5 h-5"></i>
+                </div>
+                <h1 class="text-xl font-serif-italic text-brand-primary leading-none">Papel y Luna</h1>
+            </div>
+            <nav id="desktop-nav" class="hidden md:flex gap-1 bg-black/20 p-1 rounded-2xl border border-white/5">
+                <button data-nav="sales" class="px-6 py-2 rounded-xl text-xs font-bold transition-all">Ventas</button>
+                <button data-nav="purchases" class="px-6 py-2 rounded-xl text-xs font-bold transition-all">Compras</button>
+                <button data-nav="inventory" class="px-6 py-2 rounded-xl text-xs font-bold transition-all">Inventario</button>
+                <button data-nav="entities" class="px-6 py-2 rounded-xl text-xs font-bold transition-all">Entidades</button>
+                <button data-nav="history" class="px-6 py-2 rounded-xl text-xs font-bold transition-all">Historial</button>
+            </nav>
+        </div>
+    </header>
+ 
+    <!-- Bottom Nav for Mobile -->
+    <nav id="mobile-nav" class="md:hidden fixed bottom-6 left-6 right-6 bg-brand-dark/95 backdrop-blur-md rounded-[2.5rem] shadow-2xl z-50 flex justify-around items-center p-3 border border-white/10 ring-4 ring-black/5">
+        <button data-nav="sales" class="flex flex-col items-center gap-1 p-1">
+            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            <span class="text-[9px] font-bold">Ventas</span>
+        </button>
+        <button data-nav="purchases" class="flex flex-col items-center gap-1 p-1">
+            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+            <span class="text-[9px] font-bold">Compras</span>
+        </button>
+        <button data-nav="inventory" class="flex flex-col items-center gap-1 p-1">
+            <i data-lucide="package" class="w-6 h-6"></i>
+            <span class="text-[9px] font-bold">Stock</span>
+        </button>
+        <button data-nav="entities" class="flex flex-col items-center gap-1 p-1">
+            <i data-lucide="users" class="w-6 h-6"></i>
+            <span class="text-[9px] font-bold">Entidades</span>
+        </button>
+        <button data-nav="history" class="flex flex-col items-center gap-1 p-1">
+            <i data-lucide="history" class="w-6 h-6"></i>
+            <span class="text-[9px] font-bold">Historial</span>
+        </button>
+    </nav>
+
+    <main id="app-container" class="flex-1 max-w-7xl mx-auto w-full p-4">
+        <!-- Los módulos se cargarán aquí dinámicamente -->
+        <div id="loading-screen" class="flex flex-col items-center justify-center h-64">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700 mb-4"></div>
+            <p class="text-slate-500 animate-pulse">Cargando sistema...</p>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 p-4 text-center text-xs text-slate-400">
+        &copy; 2026 Papel y Luna POS - Sistema de Gestión Inteligente
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
